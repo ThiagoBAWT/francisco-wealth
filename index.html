@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Francisco Wealth | Riqueza com direção</title>
+<meta name="description" content="Multi Family Office Powered by AWT. Planejamento financeiro e patrimonial com visão global, atendimento próximo e relacionamento de longo prazo.">
+<meta property="og:title" content="Francisco Wealth | Riqueza com direção">
+<meta property="og:description" content="Planejamento patrimonial com visão global.">
+<meta property="og:image" content="img/estrada.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="francisco-wealth-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-900:#021c1a;--ink-800:#062a27;--ink-700:#0c3b36;--ink-600:#17554d;
+  --surface-0:#ffffff;--surface-1:#eef4f1;--surface-2:#e1ece7;--surface-3:#cfe0d9;
+  --brand:#021c1a;--brand-soft:#17554d;--brand-deep:#010f0e;--brand-wash:rgba(2,28,26,.07);
+  --accent:#7fd1c4;--accent-soft:#b8e6de;--accent-wash:rgba(127,209,196,.16);
+  --tone-a:#7fd1c4;--tone-b:#b8e6de;--tone-c:#52ab9d;--dot:#a3cfc8;
+  --text-hi:#f2fbf7;--text-body:rgba(242,251,247,.84);--text-mute:rgba(242,251,247,.66);--text-faint:rgba(242,251,247,.5);
+  --dark-hi:#021c1a;--dark-body:rgba(2,28,26,.82);--dark-mute:rgba(2,28,26,.66);
+  --line-faint:rgba(127,209,196,.10);--line:rgba(127,209,196,.2);--line-strong:rgba(127,209,196,.42);
+  --line-dark:rgba(2,28,26,.14);--line-dark-strong:rgba(2,28,26,.34);
+  --glass:rgba(10,52,47,.55);--glass-head:rgba(2,28,26,.92);--glass-light:rgba(255,255,255,.12);
+  --font-d:'Gloock',Georgia,serif;--font-b:'Hanken Grotesk',system-ui,sans-serif;
+  --text-sm:clamp(.86rem,.83rem + .15vw,.94rem);
+  --text-base:clamp(1rem,.96rem + .2vw,1.09rem);
+  --text-lg:clamp(1.15rem,1.07rem + .35vw,1.34rem);
+  --text-xl:clamp(1.45rem,1.25rem + .8vw,2rem);
+  --text-2xl:clamp(2rem,1.55rem + 1.8vw,3.2rem);
+  --text-3xl:clamp(2.4rem,1.7rem + 2.8vw,4.2rem);
+  --text-4xl:clamp(2.9rem,1.4rem + 5.4vw,6.4rem);
+  --track-display:-.025em;--track-tight:-.012em;--track-caps:.16em;
+  --leading-display:1;--leading-tight:1.15;--leading-body:1.65;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;--sp-9:96px;
+  --section-y:clamp(80px,10vw,150px);--gutter:clamp(20px,5vw,64px);--measure:60ch;
+  --r-sm:3px;--r-md:6px;--r-lg:10px;--r-pill:999px;
+  --e-1:0 1px 2px rgba(2,28,26,.18);
+  --e-2:0 2px 4px rgba(2,28,26,.12),0 8px 20px rgba(2,28,26,.12);
+  --e-3:0 6px 12px rgba(2,28,26,.16),0 18px 40px rgba(2,28,26,.2);
+  --e-4:0 10px 20px rgba(2,28,26,.2),0 34px 70px rgba(2,28,26,.32);
+  --e-glow:0 0 0 1px var(--accent-wash),0 10px 40px var(--accent-wash);
+  --e-inset:inset 0 1px 0 rgba(255,255,255,.1);
+  --ease-out:cubic-bezier(.22,.7,.2,1);--ease-in-out:cubic-bezier(.65,.02,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-glide:cubic-bezier(.16,1,.3,1);
+  --dur-1:140ms;--dur-2:240ms;--dur-3:420ms;--dur-4:720ms;--dur-5:1200ms;
+  --z-base:1;--z-sticky:100;--z-loader:900;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink-900);color:var(--text-body);font:400 var(--text-base)/var(--leading-body) var(--font-b);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-d);font-weight:400;line-height:var(--leading-tight);letter-spacing:var(--track-tight);text-wrap:balance;color:var(--text-hi)}
+h1,h2{letter-spacing:var(--track-display)}
+h2{font-size:var(--text-3xl);line-height:1.06}
+h3{font-size:var(--text-xl)}
+p{max-width:var(--measure);text-wrap:pretty}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--gutter)}
+.sec{padding-block:var(--section-y);position:relative}
+.light{background:var(--surface-1);color:var(--dark-body)}
+.light h2,.light h3{color:var(--dark-hi)}
+.dots{background-image:radial-gradient(var(--line) 1px,transparent 1.5px);background-size:34px 34px}
+
+.btn{display:inline-flex;align-items:center;gap:var(--sp-2);padding:15px 24px;border-radius:var(--r-md);font:600 var(--text-base)/1 var(--font-b);text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:transform var(--dur-2) var(--ease-spring),box-shadow var(--dur-2) var(--ease-out),background-color var(--dur-3) var(--ease-out)}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--e-3)}
+.btn:active{transform:scale(.98)}
+.btn-a{background:var(--accent);color:var(--ink-900);box-shadow:var(--e-glow)}
+.btn-g{border-color:var(--line-strong);color:var(--text-hi)}
+.light .btn-g{border-color:var(--line-dark-strong);color:var(--dark-hi)}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:var(--z-loader);background:var(--ink-900);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-6);transition:transform var(--dur-5) var(--ease-in-out)}
+#loader.done{transform:translateY(-101%)}
+#loader img{width:min(300px,64vw);height:auto;animation:breathe 1.6s var(--ease-in-out) infinite alternate}
+#count{font:400 var(--text-3xl)/1 var(--font-d);color:var(--accent);font-variant-numeric:tabular-nums}
+
+header{position:fixed;inset:0 0 auto;z-index:var(--z-sticky);border-bottom:1px solid transparent;transition:background-color var(--dur-3) var(--ease-out),border-color var(--dur-3) var(--ease-out)}
+header.solid{background:var(--glass-head);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav .logo img{height:42px;width:auto}
+.nav ul{display:flex;gap:var(--sp-6);list-style:none}
+.nav ul a{text-decoration:none;font-size:var(--text-sm);padding-block:var(--sp-2);background:linear-gradient(var(--accent),var(--accent)) left bottom/0 1px no-repeat;transition:background-size var(--dur-3) var(--ease-out)}
+.nav ul a:hover{background-size:100% 1px}
+.nav .btn{padding:11px 18px;font-size:var(--text-sm)}
+
+/* hero */
+.hero{min-height:100dvh;display:flex;flex-direction:column;position:relative;padding-top:76px;overflow:hidden}
+.hero::before{content:'';position:absolute;width:80vw;height:80vw;right:-28vw;top:-24vw;border-radius:50%;background:radial-gradient(closest-side,var(--ink-600),transparent);opacity:.7;animation:drift 14s var(--ease-in-out) infinite alternate}
+.hero-main{flex:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:var(--sp-5);position:relative;width:100%}
+.hero h1{font-size:var(--text-4xl);line-height:var(--leading-display)}
+.hero h1 span{display:block;color:var(--accent);transition:color var(--dur-3) var(--ease-out)}
+.hero .lead{font-size:var(--text-lg);margin:var(--sp-5) 0 var(--sp-6);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+.hero-copy>*{animation:rise var(--dur-5) var(--ease-glide) both;animation-delay:1.9s}
+.hero-copy>.lead{animation-delay:2.05s}.hero-copy>.cta{animation-delay:2.2s}
+.globe-box{position:relative;height:min(58vh,560px);min-height:340px}
+#globe{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#globe:active{cursor:grabbing}
+.swatches{position:absolute;right:0;bottom:0;display:flex;gap:var(--sp-2);align-items:center;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-pill);background:var(--glass);backdrop-filter:blur(12px);box-shadow:var(--e-inset),var(--e-2);font-size:var(--text-sm)}
+.swatches button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform var(--dur-2) var(--ease-spring)}
+.swatches button:hover{transform:scale(1.2)}
+.swatches button[aria-pressed="true"]{border-color:var(--text-hi)}
+.sw-a{background:var(--tone-a)}.sw-b{background:var(--tone-b)}.sw-c{background:var(--tone-c)}
+.legal{position:relative;border-top:1px solid var(--line);padding-block:var(--sp-4) var(--sp-5);font-size:var(--text-base);line-height:1.5;color:var(--text-body)}
+.legal p{max-width:none}
+.legal p+p{margin-top:var(--sp-2)}
+
+/* framed photo window */
+.win{position:relative;border:1px solid var(--line-dark-strong);padding:var(--sp-2);background:var(--surface-0);box-shadow:var(--e-3);transition:transform var(--dur-4) var(--ease-glide),box-shadow var(--dur-4) var(--ease-glide)}
+.win:hover{transform:translateY(-6px);box-shadow:var(--e-4)}
+.win::before,.win::after{content:'';position:absolute;width:9px;height:9px;background:var(--accent);border:1px solid var(--ink-900)}
+.win::before{left:-5px;top:-5px}.win::after{right:-5px;bottom:-5px}
+.win img{width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(1.05)}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-8);align-items:center}
+.about p{margin-top:var(--sp-5)}
+.about .collage{position:relative;height:560px}
+.collage .a{position:absolute;left:0;top:0;width:68%;height:78%}
+.collage .b{position:absolute;right:0;bottom:0;width:52%;height:48%}
+.years{display:flex;align-items:center;gap:var(--sp-4);margin-top:var(--sp-7);padding-top:var(--sp-5);border-top:1px solid var(--line-dark)}
+.years strong{font:400 var(--text-4xl)/1 var(--font-d);color:var(--brand-soft);font-variant-numeric:tabular-nums}
+.years span{max-width:24ch;line-height:1.4}
+
+/* specialties */
+.head{max-width:760px;margin-bottom:var(--sp-7)}
+.head p{margin-top:var(--sp-4)}
+.panels{display:flex;gap:var(--sp-4);height:540px}
+.panel{position:relative;flex:1;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--e-3);transition:flex-grow var(--dur-4) var(--ease-glide)}
+.panel:hover,.panel:focus-within{flex-grow:1.7}
+.panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8);transition:transform var(--dur-5) var(--ease-glide)}
+.panel:hover>img{transform:scale(1.06)}
+.panel::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,var(--ink-900));opacity:.8}
+.panel .glass{position:absolute;z-index:var(--z-base);left:var(--sp-4);right:var(--sp-4);bottom:var(--sp-4);padding:var(--sp-5);border-radius:var(--r-md);background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);box-shadow:var(--e-inset)}
+.glass h3{margin-bottom:var(--sp-2)}
+.glass ul{display:flex;flex-wrap:wrap;gap:var(--sp-2);list-style:none;margin-top:var(--sp-4);font-size:var(--text-sm)}
+.glass li{border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:2px 12px}
+.note{margin-top:var(--sp-5);color:var(--text-mute);font-size:var(--text-sm);max-width:90ch}
+
+/* drag belt */
+.moments{overflow:hidden}
+.belt{margin-top:var(--sp-7);cursor:grab;touch-action:pan-y;user-select:none;padding-block:var(--sp-5)}
+.belt:active{cursor:grabbing}
+.track{display:flex;width:max-content;will-change:transform}
+.card{width:clamp(250px,26vw,360px);margin-right:var(--sp-5);flex:none}
+.card .win{height:420px}
+.card:nth-child(even){padding-top:var(--sp-7)}
+.card img{pointer-events:none}
+.card h3{margin-top:var(--sp-4);font-size:var(--text-lg)}
+.card p{color:var(--dark-mute);font-size:var(--text-sm)}
+.hint{font-size:var(--text-sm);color:var(--dark-mute);margin-top:var(--sp-3)}
+
+/* route */
+.service{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--sp-8);align-items:start}
+.service .side{position:sticky;top:110px}
+.service .side p{margin-top:var(--sp-4)}
+.service .side .win{margin-top:var(--sp-6);height:300px;background:var(--ink-700);border-color:var(--line-strong)}
+.route{list-style:none;position:relative}
+.route::before{content:'';position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--accent),var(--accent-soft),var(--tone-c),var(--accent));background-size:100% 220px;animation:flow 5s linear infinite}
+.route li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:var(--sp-5);padding-bottom:var(--sp-5)}
+.route i{width:40px;height:40px;border-radius:50%;background:var(--ink-900);border:2px solid var(--accent);position:relative;z-index:var(--z-base);display:grid;place-items:center;font-style:normal;transition:background-color var(--dur-3) var(--ease-out),color var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-spring)}
+.route li:hover i{background:var(--accent);color:var(--ink-900);transform:scale(1.15) rotate(45deg)}
+.route div{padding:var(--sp-5);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--ink-800);box-shadow:var(--e-2),var(--e-inset);transition:transform var(--dur-3) var(--ease-out),border-color var(--dur-3) var(--ease-out)}
+.route li:hover div{transform:translateX(8px);border-color:var(--accent)}
+.route h3{margin-bottom:var(--sp-2)}
+
+/* purpose bento */
+.bento{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--sp-4);margin-top:var(--sp-7)}
+.tile{border-radius:var(--r-lg);padding:var(--sp-7) var(--sp-6);box-shadow:var(--e-2);position:relative;overflow:hidden;transition:transform var(--dur-3) var(--ease-out),box-shadow var(--dur-3) var(--ease-out)}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--e-3)}
+.tile p{font:400 var(--text-xl)/1.3 var(--font-d)}
+.tile h3{font:600 var(--text-base)/1 var(--font-b);margin-bottom:var(--sp-4)}
+.t-m{background:var(--ink-900)}.t-m p,.t-m h3{color:var(--text-hi)}
+.t-v{background:var(--accent);transition:background-color var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out)}
+.t-v p,.t-v h3{color:var(--ink-900)}
+.values{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
+.values button{font:400 var(--text-2xl)/1 var(--font-d);padding:var(--sp-4) var(--sp-5);border:1px solid var(--line-dark-strong);background:transparent;color:var(--dark-hi);border-radius:var(--r-pill);cursor:pointer;transition:background-color var(--dur-2) var(--ease-out),color var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-spring)}
+.values button:hover,.values button[aria-pressed="true"]{background:var(--ink-900);color:var(--accent);transform:rotate(-2deg)}
+#vtext{margin-top:var(--sp-5);font-size:var(--text-lg);min-height:2lh}
+
+/* contact */
+.contact{overflow:hidden;isolation:isolate}
+.contact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.contact::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,var(--ink-900) 30%,transparent);z-index:-1}
+.contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--sp-8);align-items:center}
+.contact .box{max-width:620px}
+.portrait{width:100%;max-width:460px;justify-self:end;background:var(--ink-700);border-color:var(--line-strong)}
+.portrait img{height:auto;aspect-ratio:4/5;filter:none}
+.portrait figcaption{padding:var(--sp-3) var(--sp-2) var(--sp-1);font:400 var(--text-lg)/1.2 var(--font-d);color:var(--text-hi)}
+.portrait figcaption span{display:block;font:400 var(--text-sm)/1.5 var(--font-b);color:var(--text-mute)}
+.contact p{margin:var(--sp-5) 0 var(--sp-6);font-size:var(--text-lg)}
+.contact dl{margin-top:var(--sp-7);display:grid;gap:var(--sp-2);font-variant-numeric:tabular-nums}
+.contact dl div{display:flex;gap:var(--sp-4);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:var(--sp-2)}
+.contact dt{width:90px;color:var(--text-mute)}
+.contact dd{overflow-wrap:anywhere}
+
+footer{padding-block:var(--sp-8) var(--sp-6);border-top:1px solid var(--line)}
+.f-top{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-6);flex-wrap:wrap;margin-bottom:var(--sp-6)}
+.f-top img{height:64px;width:auto}
+footer .legal{padding-bottom:0}
+footer .small{margin-top:var(--sp-5);color:var(--text-mute);font-size:var(--text-sm);max-width:90ch}
+
+.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity var(--dur-4) var(--ease-glide),transform var(--dur-4) var(--ease-glide)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+@keyframes breathe{to{transform:scale(1.05);opacity:.8}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes drift{to{transform:translate3d(-8vw,6vw,0) scale(1.12)}}
+@keyframes flow{to{background-position:0 220px}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#vtext.go{animation:pop var(--dur-3) var(--ease-out)}
+
+@media (max-width:960px){
+  .nav ul{display:none}
+  .hero-main,.about,.service,.bento{grid-template-columns:1fr}
+  .hero-main{padding-top:var(--sp-6);gap:var(--sp-3);padding-bottom:var(--sp-5)}
+  .globe-box{height:380px;min-height:0}
+  .contact .wrap{grid-template-columns:1fr}
+  .portrait{justify-self:start}
+  .service .side{position:static}
+  .panels{flex-direction:column;height:auto}
+  .panel{height:460px;flex:none}
+}
+@media (max-width:520px){
+  .nav .logo img{height:32px}
+  .nav .btn{padding:9px 12px}
+  .about .collage{height:420px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <img src="francisco-wealth-logo-branco.png" alt="" width="600" height="160">
+  <span id="count">0</span>
+</div>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="logo" href="#inicio"><img src="francisco-wealth-logo-branco.png" alt="Francisco Wealth" width="164" height="42"></a>
+    <ul>
+      <li><a href="#quem-somos">Quem somos</a></li>
+      <li><a href="#estrategias">Estratégias</a></li>
+      <li><a href="#momentos">Momentos</a></li>
+      <li><a href="#atendimento">Atendimento</a></li>
+      <li><a href="#proposito">Propósito</a></li>
+    </ul>
+    <a class="btn btn-a wa" href="#contato">Vamos conversar</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero dots" id="inicio">
+  <div class="wrap hero-main">
+    <div class="hero-copy">
+      <h1>Riqueza <span>com direção.</span></h1>
+      <p class="lead">Planejamento patrimonial com visão global para profissionais e empresários.</p>
+      <div class="cta">
+        <a class="btn btn-a wa" href="#contato">Vamos conversar</a>
+        <a class="btn btn-g" href="#atendimento">Nosso modelo</a>
+      </div>
+    </div>
+    <div class="globe-box">
+      <canvas id="globe" role="img" aria-label="Globo em três dimensões com rotas saindo do Brasil. Arraste para girar."></canvas>
+      <div class="swatches" role="group" aria-label="Cor de destaque">
+        <span>Arraste o globo</span>
+        <button class="sw-a" data-c="tone-a" aria-label="Verde-água" aria-pressed="true"></button>
+        <button class="sw-b" data-c="tone-b" aria-label="Verde-névoa" aria-pressed="false"></button>
+        <button class="sw-c" data-c="tone-c" aria-label="Verde-mar" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>A Francisco Wealth integra o ecossistema da AWT Alliance S.A. e atua em educação financeira e planejamento financeiro e patrimonial. Serviços sujeitos a regulação são prestados pelas empresas do AWT Group devidamente habilitadas para cada atividade. A administração e gestão de carteiras de valores mobiliários é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.</p>
+    <p>Consulte os Avisos Legais e Regulatórios do AWT Group: <a href="https://www.awtgroup.com.br" target="_blank" rel="noopener">www.awtgroup.com.br</a></p>
+  </div>
+</section>
+
+<section class="sec light" id="quem-somos">
+  <div class="wrap about">
+    <div data-reveal>
+      <h2>Você já cuida do seu dinheiro. Agora dê um rumo a ele.</h2>
+      <p>A Francisco Wealth é um Multi Family Office Powered by AWT. Atendemos quem construiu patrimônio por conta própria e quer uma estratégia profissional, com foco em crescimento e diversificação no exterior.</p>
+      <p>O atendimento é próximo e acolhedor, com forte presença digital e ferramentas de inteligência artificial que ajudam a organizar informações e acompanhar seus objetivos.</p>
+      <div class="years"><strong data-to="10">10</strong><span>anos de experiência com planejamento patrimonial</span></div>
+    </div>
+    <div class="collage" data-reveal>
+      <div class="win a"><img src="img/janela.jpg" alt="Profissional olhando pela janela de um escritório" width="1200" height="800" loading="lazy"></div>
+      <div class="win b"><img src="img/filha.jpg" alt="Pai carregando a filha nos ombros diante de um lago ao entardecer" width="900" height="600" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dots" id="estrategias">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2>Uma única estratégia de planejamento</h2>
+      <p>Brasil e mundo olhados juntos, a partir dos seus objetivos, prazos e necessidades de liquidez.</p>
+    </div>
+    <div class="panels" data-reveal>
+      <article class="panel" tabindex="0">
+        <img src="img/cafe.jpg" alt="Mesa de trabalho com notebook e café junto à janela" width="1400" height="933" loading="lazy">
+        <div class="glass">
+          <h3>Planejamento para investimentos</h3>
+          <p>Estratégias para acumular, proteger e multiplicar seu patrimônio.</p>
+          <ul><li>Renda Fixa</li><li>Renda Variável</li></ul>
+        </div>
+      </article>
+      <article class="panel" tabindex="0">
+        <img src="img/asa.jpg" alt="Asa de avião sobre o oceano ao pôr do sol" width="1400" height="933" loading="lazy">
+        <div class="glass">
+          <h3>Internacional / Offshore</h3>
+          <p>Estratégias para diversificação geográfica e proteção em moeda forte.</p>
+          <ul><li>Visão global</li><li>Moeda forte</li></ul>
+        </div>
+      </article>
+    </div>
+    <p class="note">Disponibilidade sujeita a condições comerciais, contratuais e regulatórias. Operações internacionais, cambiais e demais serviços regulados são realizados por instituições habilitadas.</p>
+  </div>
+</section>
+
+<section class="sec light moments" id="momentos">
+  <div class="wrap" data-reveal>
+    <h2>Para onde você quer ir?</h2>
+    <p class="hint">Arraste para o lado.</p>
+  </div>
+  <div class="belt" id="belt" aria-label="Momentos de vida">
+    <div class="track" id="track">
+      <article class="card"><div class="win"><img src="img/casa.jpg" alt="Casal sentado entre caixas de mudança na casa nova" width="900" height="600" loading="lazy"></div><h3>A casa nova</h3><p>Planejar a compra sem desmontar o restante.</p></article>
+      <article class="card"><div class="win"><img src="img/praia.jpg" alt="Família caminhando na beira do mar" width="900" height="600" loading="lazy"></div><h3>Tempo em família</h3><p>Organizar a vida financeira de quem você ama.</p></article>
+      <article class="card"><div class="win"><img src="img/lisboa.jpg" alt="Telhados de Lisboa com o rio ao fundo" width="1200" height="800" loading="lazy"></div><h3>Uma vida lá fora</h3><p>Preparar planos que atravessam fronteiras.</p></article>
+      <article class="card"><div class="win"><img src="img/equipe.jpg" alt="Grupo de profissionais conversando em um escritório" width="1400" height="933" loading="lazy"></div><h3>O próximo negócio</h3><p>Separar o patrimônio pessoal do da empresa.</p></article>
+      <article class="card"><div class="win"><img src="img/sol.jpg" alt="Silhueta de adulto levantando uma criança contra o sol" width="900" height="600" loading="lazy"></div><h3>A próxima geração</h3><p>Pensar hoje no que continua depois.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dots" id="atendimento">
+  <div class="wrap service">
+    <div class="side" data-reveal>
+      <h2>Quatro paradas, um mesmo rumo.</h2>
+      <p>Um ponto de contato para diferentes necessidades patrimoniais, com acesso coordenado aos serviços do ecossistema AWT Group.</p>
+      <div class="win"><img src="img/estrada.jpg" alt="Estrada atravessando uma floresta, vista de cima" width="1800" height="1200" loading="lazy"></div>
+    </div>
+    <ol class="route">
+      <li data-reveal><i>1</i><div><h3>Compreender</h3><p>Conversamos sobre sua realidade, sua família, seus negócios e o que você já faz sozinho.</p></div></li>
+      <li data-reveal><i>2</i><div><h3>Organizar</h3><p>Reunimos objetivos, prazos e prioridades em uma visão única do patrimônio.</p></div></li>
+      <li data-reveal><i>3</i><div><h3>Conectar</h3><p>Facilitamos o acesso a empresas e profissionais habilitados para cada necessidade.</p></div></li>
+      <li data-reveal><i>4</i><div><h3>Acompanhar</h3><p>Revisamos o plano ao longo do tempo, com apoio de tecnologia e conversa próxima.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec light" id="proposito">
+  <div class="wrap">
+    <h2 data-reveal>O que nos orienta</h2>
+    <div class="bento">
+      <div class="tile t-m" data-reveal><h3>Missão</h3><p>Construir e proteger patrimônio aproveitando oportunidades no Brasil e no mundo que ajudam a acelerar seus resultados.</p></div>
+      <div class="tile t-v" data-reveal><h3>Visão</h3><p>Ser referência em planejamento patrimonial independente no Brasil para quem quer construir patrimônio com visão global.</p></div>
+    </div>
+    <div class="values" role="group" aria-label="Valores" data-reveal>
+      <button aria-pressed="true" data-t="Posicionamento próprio para organizar o plano a partir do que faz sentido para você.">Independência</button>
+      <button aria-pressed="false" data-t="Cada serviço com o seu responsável identificado, em linguagem clara.">Transparência</button>
+      <button aria-pressed="false" data-t="Brasil e exterior considerados na mesma conversa.">Visão global</button>
+      <button aria-pressed="false" data-t="Decisões pensadas para anos, e não para a semana.">Longo prazo</button>
+      <button aria-pressed="false" data-t="Cuidado com os detalhes em cada etapa do relacionamento.">Excelência</button>
+    </div>
+    <p id="vtext" aria-live="polite">Posicionamento próprio para organizar o plano a partir do que faz sentido para você.</p>
+  </div>
+</section>
+
+<section class="sec contact" id="contato">
+  <img src="img/estrada.jpg" alt="" width="1800" height="1200" loading="lazy">
+  <div class="wrap">
+    <div class="box" data-reveal>
+      <h2>Vamos conversar sobre o seu rumo?</h2>
+      <p>Conte onde você está e aonde quer chegar. A primeira conversa é para entender seus objetivos.</p>
+      <div class="cta">
+        <a class="btn btn-a" href="https://wa.me/5511953993281?text=Ol%C3%A1%2C%20Francisco!%20Quero%20conversar%20sobre%20meu%20planejamento%20patrimonial." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="btn btn-g" href="mailto:comercial@franciscoinveste.com.br?subject=Quero%20conversar">Enviar e-mail</a>
+      </div>
+      <dl>
+        <div><dt>Banker</dt><dd>Francisco Neto</dd></div>
+        <div><dt>Celular</dt><dd>+55 (11) 95399-3281</dd></div>
+        <div><dt>E-mail</dt><dd>comercial@franciscoinveste.com.br</dd></div>
+      </dl>
+    </div>
+    <figure class="win portrait" data-reveal>
+      <img src="img/francisco.jpg" alt="Francisco Neto, Banker da Francisco Wealth" width="900" height="900" loading="lazy">
+      <figcaption>Francisco Neto<span>Banker, planejamento patrimonial</span></figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <img src="francisco-wealth-logo-branco.png" alt="Francisco Wealth" width="250" height="64" loading="lazy">
+      <span>Multi Family Office Powered by AWT</span>
+    </div>
+    <div class="legal">
+      <p>A Francisco Wealth integra o ecossistema da AWT Alliance S.A. e atua em educação financeira e planejamento financeiro e patrimonial. Serviços sujeitos a regulação são prestados pelas empresas do AWT Group devidamente habilitadas para cada atividade. A administração e gestão de carteiras de valores mobiliários é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.</p>
+      <p>Consulte os <a href="https://www.awtgroup.com.br/avisos-legais" target="_blank" rel="noopener">Avisos Legais e Regulatórios do AWT Group</a>: www.awtgroup.com.br</p>
+    </div>
+    <p class="small">Privacidade: este site não possui formulários. Os dados que você enviar por WhatsApp ou e-mail são usados apenas para responder ao seu contato.</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* loader 0-100 */
+(() => {
+  const el = document.getElementById('loader'), n = document.getElementById('count'), t0 = performance.now();
+  const tick = t => { const k = Math.min((t - t0) / 1400, 1); n.textContent = Math.round(k * 100); if (k < 1) requestAnimationFrame(tick); else el.classList.add('done'); };
+  requestAnimationFrame(tick);
+})();
+new IntersectionObserver(([e]) => document.getElementById('top').classList.toggle('solid', !e.isIntersecting), {rootMargin: '0px', threshold: .96}).observe(document.getElementById('inicio'));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .1});
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+/* values */
+const vt = document.getElementById('vtext');
+document.querySelectorAll('.values button').forEach(b => {
+  const pick = () => { if (b.getAttribute('aria-pressed') === 'true') return; document.querySelectorAll('.values button').forEach(x => x.setAttribute('aria-pressed', x === b)); vt.textContent = b.dataset.t; vt.classList.remove('go'); void vt.offsetWidth; vt.classList.add('go'); };
+  b.addEventListener('click', pick); b.addEventListener('pointerenter', pick);
+});
+
+/* infinite drag belt */
+(() => {
+  const belt = document.getElementById('belt'), track = document.getElementById('track'), originals = [...track.children];
+  for (let i = 0; i < 2; i++) originals.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelector('img').loading = 'eager'; track.appendChild(k); });
+  let x = 0, v = 0, down = false, last = 0;
+  belt.addEventListener('pointerdown', e => { down = true; last = e.clientX; v = 0; belt.setPointerCapture(e.pointerId); });
+  belt.addEventListener('pointermove', e => { if (!down) return; v = e.clientX - last; x += v; last = e.clientX; });
+  ['pointerup', 'pointercancel'].forEach(t => belt.addEventListener(t, () => down = false));
+  const loop = () => {
+    const span = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
+    if (!down) { x += v - (reduce ? 0 : .6); v *= .94; }
+    if (span) x = ((x % span) - span) % span;
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+})();
+</script>
+<script src="land.js"></script>
+<script type="module">
+const canvas = document.getElementById('globe');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const accentMats = [];
+const buttons = document.querySelectorAll('.swatches button');
+buttons.forEach(b => b.addEventListener('click', () => {
+  const c = css('--' + b.dataset.c);
+  document.documentElement.style.setProperty('--accent', c);
+  document.documentElement.style.setProperty('--accent-wash', c + '29');
+  accentMats.forEach(m => m.color.set(c));
+  buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+
+const THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 50);
+const globe = new THREE.Group(), tilt = new THREE.Group(); tilt.add(globe); scene.add(tilt);
+const rad = d => d * Math.PI / 180;
+const at = (lat, lon, r = 1) => new THREE.Vector3(Math.cos(rad(lat)) * Math.sin(rad(lon)) * r, Math.sin(rad(lat)) * r, Math.cos(rad(lat)) * Math.cos(rad(lon)) * r);
+
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(.985, 64, 64), new THREE.MeshBasicMaterial({color: css('--ink-900')})));
+const pts = []; for (let i = 0; i < LAND.length; i += 2) pts.push(at(LAND[i], LAND[i + 1], 1.003));
+const dot = new THREE.InstancedMesh(new THREE.CircleGeometry(.0105, 8), new THREE.MeshBasicMaterial({color: css('--dot')}), pts.length);
+const o = new THREE.Object3D();
+pts.forEach((p, i) => { o.position.copy(p); o.lookAt(p.clone().multiplyScalar(2)); o.updateMatrix(); dot.setMatrixAt(i, o.matrix); });
+globe.add(dot);
+
+const home = [-23.5, -46.6];
+const cities = [[38.7, -9.1], [25.8, -80.2], [40.7, -74], [51.5, -.1], [47.4, 8.5], [25.2, 55.3], [1.35, 103.8]];
+const arcMat = new THREE.MeshBasicMaterial({color: css('--tone-a')}); accentMats.push(arcMat);
+const runners = [];
+const marker = (v, s) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s, 16, 16), arcMat); m.position.copy(v); globe.add(m); return m; };
+marker(at(...home, 1.01), .032);
+cities.forEach((c, i) => {
+  const a = at(...home), b = at(...c), ang = a.angleTo(b), path = [];
+  for (let k = 0; k <= 48; k++) { const t = k / 48; path.push(new THREE.Vector3().copy(a).multiplyScalar(Math.sin((1 - t) * ang)).addScaledVector(b, Math.sin(t * ang)).divideScalar(Math.sin(ang)).multiplyScalar(1.008 + Math.sin(Math.PI * t) * ang * .16)); }
+  const curve = new THREE.CatmullRomCurve3(path);
+  globe.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 60, .0042, 6), arcMat));
+  marker(at(...c, 1.01), .017);
+  runners.push({curve, m: marker(a, .019), o: i / cities.length});
+});
+const ringMat = new THREE.MeshBasicMaterial({color: css('--dot'), transparent: true, opacity: .28});
+[[1.2, 1.25, .3], [1.3, -1.1, -.5]].forEach(([r, x, y]) => { const t = new THREE.Mesh(new THREE.TorusGeometry(r, .0025, 6, 160), ringMat); t.rotation.set(x, y, 0); scene.add(t); });
+
+const rest = {y: rad(32), x: rad(2)};
+globe.rotation.y = rest.y; tilt.rotation.x = rest.x;
+let down = false, lx = 0, ly = 0, vy = 0;
+canvas.addEventListener('pointerdown', e => { down = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (!down) return; vy = (e.clientX - lx) * .006; globe.rotation.y += vy; tilt.rotation.x = Math.max(-.7, Math.min(.7, tilt.rotation.x + (e.clientY - ly) * .004)); lx = e.clientX; ly = e.clientY; });
+['pointerup', 'pointercancel'].forEach(t => canvas.addEventListener(t, () => down = false));
+const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.z = 4.7 / Math.min(1, w / h); camera.updateProjectionMatrix(); };
+new ResizeObserver(size).observe(canvas); size();
+renderer.setAnimationLoop(t => {
+  if (!down) { globe.rotation.y += vy + (reduce() ? 0 : .0016); vy *= .95; }
+  runners.forEach(r => r.curve.getPointAt((t * .00018 + r.o) % 1, r.m.position));
+  renderer.render(scene, camera);
+});
+function reduce() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+</script>
+</body>
+</html>
